@@ -1,73 +1,47 @@
-# JOSHIVX
+# JOSHIVX — Travel Intelligence
 
 **Explore Smarter. Travel Better.**
 
-JOSHIVX is a BTech project exploring an AI-based, multi-agent travel planning and recommendation system. The intended system will help users plan trips using destination, dates, duration, budget, traveller count and interests.
+JOSHIVX is a BTech project exploring an AI-based multi-agent travel planning and recommendation system. The goal is to help users plan trips using destination, dates, duration, budget, traveller count and interests.
 
-## Project vision
+## Current frontend foundation
 
-The planned system is organized around a coordinating agent and specialist agents for destination discovery, weather/context, accommodation and places, budget estimation, and itinerary generation. Budget arithmetic and other deterministic calculations should be handled by application code rather than delegated to an LLM.
+- Interactive Leaflet map with dark, street and satellite tile layers
+- Destination autocomplete using OpenStreetMap Nominatim
+- Click-to-drop pins with reverse geocoding
+- Current weather and five-day forecast using Open-Meteo
+- Destination summaries and available images from Wikipedia
+- Trip stop management, drag-and-drop ordering, day counts and notes
+- Local browser persistence and text export
 
-## Planned technology
+## Planned AI system
 
-- **Frontend:** React + Vite
-- **Maps:** Leaflet with OpenStreetMap-based map tiles
-- **Backend:** Python + FastAPI
-- **Agent orchestration:** LangGraph
-- **Retrieval:** ChromaDB and sentence-transformer embeddings
-- **Database:** Supabase (planned)
-- **Weather:** Open-Meteo (planned/integration dependent)
+The planned architecture includes a coordinating supervisor and specialized agents for destination discovery, weather/context, budget calculation and itinerary generation. Deterministic code will handle budget arithmetic; language models will handle grounded recommendations and explanations.
 
-## Current repository status
+## Frontend setup
 
-This repository was empty when connected. This initial commit adds the project overview and repository hygiene files only. The working local frontend, backend, and the separately shared map-dashboard source files have **not yet been synchronized** into this repository.
+This repository currently contains the dashboard source files under `frontend/src`. To run it, the complete React + Vite frontend scaffold and dependencies must also be present.
 
-The next source upload should include the complete project structure, including (as applicable):
-
-```text
-JOSHIVX/
-├── frontend/
-│   ├── src/
-│   ├── package.json
-│   └── index.html
-├── backend/
-│   ├── app/
-│   └── requirements.txt
-├── docs/
-├── .gitignore
-└── README.md
-```
-
-## Local development
-
-### Frontend
+Typical setup once the scaffold is available:
 
 ```bash
 cd frontend
 npm install
+npm install leaflet
 npm run dev
 ```
 
-### Backend
+The React entry point should import `src/main.jsx`; the dashboard imports Leaflet's stylesheet directly.
 
-Activate the backend virtual environment and start FastAPI:
+## Data services and usage
 
-```bash
-cd backend
-source venv/bin/activate
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
+- Map data/tiles: OpenStreetMap, CARTO and Esri (provider terms and tile usage limits apply)
+- Geocoding: OpenStreetMap Nominatim. Requests are debounced; follow the Nominatim usage policy. It is not an unlimited production API.
+- Weather: Open-Meteo
+- Destination summaries: Wikipedia
 
-The backend API documentation is available at `http://127.0.0.1:8000/docs` while the server is running.
+These public services are useful for a student prototype, but their free endpoints have usage policies and availability limits. For production traffic, use providers and hosting appropriate to the expected load.
 
-## Configuration and security
+## Repository status
 
-- Never commit `.env` files, API keys, passwords, access tokens, private credentials, or local virtual environments.
-- Put required configuration in a local `.env` file and provide a sanitized `.env.example` containing placeholder values only.
-- Review third-party map tile and geocoding service usage policies before deployment. Public endpoints are subject to fair-use limits and are not unlimited production infrastructure.
-
-## Project identity
-
-- **Name:** JOSHIVX
-- **Tagline:** Explore Smarter. Travel Better.
-- **Theme:** Midnight navy, ocean teal, cloud white and slate.
+The map dashboard source and styling are committed. The complete local Vite scaffold, backend source, dependency lockfiles, and AI-agent implementation have not yet been synchronized to this repository. Add those project files in later commits after reviewing them. Never commit `.env` files, API keys, passwords or other secrets.
