@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
+import "leaflet/dist/leaflet.css";
 import "./App.css";
 
 /* ---------- helpers ---------- */
@@ -44,7 +45,7 @@ const shortName = (place) => (place.name || place.display_name || "").split(",")
 const subName = (place) => (place.display_name || "").split(",").slice(1).join(",").trim();
 const uid = () => Math.random().toString(36).slice(2, 9);
 
-function useDebounced(value, delay = 350) {
+function useDebounced(value, delay = 1000) {
   const [v, setV] = useState(value);
   useEffect(() => {
     const t = setTimeout(() => setV(value), delay);
