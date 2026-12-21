@@ -6,6 +6,7 @@ JOSHIVX is a BTech project exploring an AI-based multi-agent travel planning and
 
 ## Current frontend foundation
 
+- React + Vite application scaffold
 - Interactive Leaflet map with dark, street and satellite tile layers
 - Destination autocomplete using OpenStreetMap Nominatim
 - Click-to-drop pins with reverse geocoding
@@ -14,34 +15,47 @@ JOSHIVX is a BTech project exploring an AI-based multi-agent travel planning and
 - Trip stop management, drag-and-drop ordering, day counts and notes
 - Local browser persistence and text export
 
-## Planned AI system
+## Run the frontend
 
-The planned architecture includes a coordinating supervisor and specialized agents for destination discovery, weather/context, budget calculation and itinerary generation. Deterministic code will handle budget arithmetic; language models will handle grounded recommendations and explanations.
-
-## Frontend setup
-
-This repository currently contains the dashboard source files under `frontend/src`. To run it, the complete React + Vite frontend scaffold and dependencies must also be present.
-
-Typical setup once the scaffold is available:
+Requirements: Node.js 20.19+ or 22.12+.
 
 ```bash
 cd frontend
 npm install
-npm install leaflet
 npm run dev
 ```
 
-The React entry point should import `src/main.jsx`; the dashboard imports Leaflet's stylesheet directly.
+Create a production build:
+
+```bash
+npm run build
+```
+
+## Planned AI system
+
+The planned architecture includes a coordinating supervisor and specialized agents for destination discovery, weather/context, budget calculation and itinerary generation. Deterministic code will handle budget arithmetic; language models will handle grounded recommendations and explanations.
+
+## Planned backend
+
+The FastAPI backend and AI-agent implementation are not yet present in this GitHub repository. The local project previously used a FastAPI service on port 8000 with a trip-generation endpoint; those backend source files still need to be synced from the development machine.
 
 ## Data services and usage
 
 - Map data/tiles: OpenStreetMap, CARTO and Esri (provider terms and tile usage limits apply)
-- Geocoding: OpenStreetMap Nominatim. Requests are debounced; follow the Nominatim usage policy. It is not an unlimited production API.
+- Geocoding: OpenStreetMap Nominatim. Follow its usage policy; it is not an unlimited production API.
 - Weather: Open-Meteo
 - Destination summaries: Wikipedia
 
 These public services are useful for a student prototype, but their free endpoints have usage policies and availability limits. For production traffic, use providers and hosting appropriate to the expected load.
 
-## Repository status
+## Security
 
-The map dashboard source and styling are committed. The complete local Vite scaffold, backend source, dependency lockfiles, and AI-agent implementation have not yet been synchronized to this repository. Add those project files in later commits after reviewing them. Never commit `.env` files, API keys, passwords or other secrets.
+- Never commit `.env` files, API keys, passwords, access tokens, or private credentials.
+- Use a sanitized `.env.example` with placeholder values if configuration documentation is needed.
+- Local virtual environments and `node_modules` are excluded by `.gitignore`.
+
+## Project identity
+
+- **Name:** JOSHIVX
+- **Tagline:** Explore Smarter. Travel Better.
+- **Theme:** Midnight navy, ocean teal, cloud white and slate.
